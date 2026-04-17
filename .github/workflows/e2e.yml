@@ -1,0 +1,45 @@
+name: e2e
+
+on:
+  push:
+    branches: [main, "release/**"]
+  pull_request:
+    paths:
+      - "**.go"
+      - "simapp/**"
+      - "e2e/**"
+      - ".github/workflows/e2e.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  interchaintest:
+    name: interchaintest
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        test:
+          - name: lifecycle
+            target: ictest-lifecycle
+          - name: rejection
+            target: ictest-rejection
+          - name: withdraw
+            target: ictest-withdraw
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+          cache: true
+
+      - name: set up docker buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: build groupd docker image
+        run: make local-image
+
+      - name: run ${{ matrix.test.name }} scenario
+        run: make ${{ matrix.test.target }}

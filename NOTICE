@@ -1,0 +1,12 @@
+chalabi2/group
+Copyright 2026 Joseph Chalabi and Contributors
+
+This product includes software originally developed as part of the
+Cosmos SDK (https://github.com/cosmos/cosmos-sdk), specifically the
+x/group module from the release/v0.50.x branch.
+
+Original copyright:
+  Cosmos SDK Authors (All In Bits, Inc. and contributors).
+
+The original source was licensed under the Apache License, Version 2.0.
+All modifications made in this fork are tracked in CHANGELOG.md.

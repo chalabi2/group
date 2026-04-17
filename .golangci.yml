@@ -1,0 +1,53 @@
+run:
+  tests: true
+  timeout: 5m
+
+linters:
+  disable-all: true
+  enable:
+    - errcheck
+    - goconst
+    - gofmt
+    - goimports
+    - gosec
+    - gosimple
+    - govet
+    - ineffassign
+    - misspell
+    - nakedret
+    - nolintlint
+    - revive
+    - staticcheck
+    - stylecheck
+    - typecheck
+    - unconvert
+    - unused
+
+linters-settings:
+  gci:
+    sections:
+      - standard
+      - default
+      - prefix(cosmossdk.io)
+      - prefix(github.com/cometbft)
+      - prefix(github.com/cosmos)
+      - prefix(github.com/chalabi2/group)
+
+issues:
+  exclude-use-default: false
+  max-issues-per-linter: 0
+  max-same-issues: 0
+  exclude-rules:
+    - path: _test\.go
+      linters:
+        - gosec
+    - path: \.pb\.go
+      linters:
+        - unused
+        - stylecheck
+        - revive
+    - path: \.pb\.gw\.go
+      linters:
+        - unused
+        - stylecheck
+        - revive

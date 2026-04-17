@@ -1,0 +1,35 @@
+name: quint
+
+on:
+  push:
+    branches: [main, "release/**"]
+    paths:
+      - "specs/quint/**"
+      - ".github/workflows/quint.yml"
+  pull_request:
+    paths:
+      - "specs/quint/**"
+      - ".github/workflows/quint.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  quint:
+    name: quint verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: install quint
+        run: npm install -g @informalsystems/quint
+
+      - name: typecheck
+        run: quint typecheck specs/quint/group.qnt
+
+      - name: run quint tests
+        run: quint test specs/quint/tests.qnt
